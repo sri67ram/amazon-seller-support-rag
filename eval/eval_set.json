@@ -1,134 +1,328 @@
 [
   {
-    "id": "q001",
-    "question": "What happens to my account if I violate the seller code of conduct?",
+    "id": "q01",
+    "question": "Under what conditions can Amazon suspend my seller account?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 3,
     "query_type": "semantic",
-    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
-    "gold_page": 2,
-    "gold_span": "If you violate the code of conduct or any other Amazon policies, Amazon may take action against your account, such as canceling listings, suspending or forfeiting payments, and revoking selling privileges.",
-    "ideal_answer": "Amazon may cancel your listings, suspend or forfeit your payments, and revoke your selling privileges.",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "We may terminate or suspend this Agreement or any Service for any reason at any time by notice to you."
+    ],
+    "ideal_answer": "Amazon may terminate or suspend the Agreement or any Service for any reason at any time by notice to you. Suspension of one Service does not suspend others unless explicitly provided. Sections 2, 3, 4, 5, 6, 7, 8, 9, 11, 14, 15, 16 and 18 survive termination."
   },
   {
-    "id": "q002",
-    "question": "Can I offer a customer a coupon in exchange for removing a negative review?",
+    "id": "q02",
+    "question": "What survives after my Selling on Amazon Service Terms are terminated?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 20,
     "query_type": "semantic",
-    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
-    "gold_page": 4,
-    "gold_span": "Pay for or offer an incentive (such as coupons or free products) in exchange for providing or removing feedback or reviews",
-    "ideal_answer": "No. Paying for or offering any incentive, including coupons or free products, in exchange for providing or removing feedback or reviews is prohibited.",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "all rights and obligations of the Parties under these Selling on Amazon Service Terms with regard to such Amazon Site will be extinguished, except that the rights and obligations of the Parties with respect to Your Transactions occurring during the Term will survive the termination or expiration of the Term."
+    ],
+    "ideal_answer": "All rights and obligations under those terms are extinguished, except that rights and obligations relating to Your Transactions occurring during the Term survive termination or expiration."
   },
   {
-    "id": "q003",
-    "question": "Am I allowed to ask a customer to change or remove a review?",
+    "id": "q03",
+    "question": "What license do I grant Amazon over my product content and trademarks?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 3,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "You grant us a royalty-free, non-exclusive, worldwide, perpetual, irrevocable right and license to use, reproduce, perform, display, distribute, adapt, modify, re-format, create derivative works of"
+    ],
+    "ideal_answer": "A royalty-free, non-exclusive, worldwide, perpetual, irrevocable licence to use, reproduce, display, distribute, adapt, modify and otherwise exploit Your Materials, sublicensable to Amazon Affiliates. Amazon will not alter Your Trademarks except to re-size them proportionally."
+  },
+  {
+    "id": "q04",
+    "question": "Do I need to indemnify Amazon if a customer sues over my product?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 4,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "You release us and agree to indemnify, defend, and hold harmless us, our Affiliates, and our and their respective officers, directors, employees, representatives, and agents against any claim"
+    ],
+    "ideal_answer": "Yes. You release Amazon and must indemnify, defend and hold harmless Amazon, its Affiliates and their officers, directors, employees and agents against any claim, loss, damage, settlement, cost or expense arising from your breach of the Agreement or from Your Products."
+  },
+  {
+    "id": "q05",
+    "question": "What are the Handling and Storage Fees for Fulfillment by Amazon?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 27,
     "query_type": "keyword",
-    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
-    "gold_page": 4,
-    "gold_span": "Ask customers to write only positive reviews or ask them to remove or change a review",
-    "ideal_answer": "No. You may request feedback in a neutral manner, but you may not ask customers to write only positive reviews or to remove or change a review.",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "You will pay us the applicable fees described in the applicable Fulfillment by Amazon Fee Schedule."
+    ],
+    "ideal_answer": "The Agreement does not state amounts; it points to the Fulfillment by Amazon Fee Schedule. Storage Fees begin the day a Unit arrives at a fulfillment center and is available for fulfillment, until the Unit is ordered, returned, or disposed of."
   },
   {
-    "id": "q004",
-    "question": "Is it a violation to raise the price after an order has been confirmed?",
+    "id": "q06",
+    "question": "What is the Selling on Amazon Subscription Fee?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 19,
     "query_type": "keyword",
-    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
-    "gold_page": 3,
-    "gold_span": "Attempting to increase the price of a product after an order is confirmed.",
-    "ideal_answer": "Yes. Attempting to increase the price of a product after an order is confirmed is listed as an unfair activity.",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "You will pay us: (a) the applicable Referral Fees; (b) any applicable Variable Closing Fee; (c) the non-refundable Selling on Amazon Subscription Fee in advance each month"
+    ],
+    "ideal_answer": "A non-refundable fee paid in advance each month, specified on the Selling on Amazon Fee Schedule for the applicable Amazon Site. It is one of four compensation components alongside Referral Fees, the Variable Closing Fee, and other applicable fees."
   },
   {
-    "id": "q005",
-    "question": "How many Seller Central accounts am I allowed to have?",
+    "id": "q07",
+    "question": "How often does Amazon pay out my sales proceeds?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 19,
     "query_type": "semantic",
-    "gold_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
-    "gold_page": 2,
-    "gold_span": "You may only maintain one Seller Central account for each region in which you sell unless you have a legitimate business need to open a second account and all of your accounts are in good standing.",
-    "ideal_answer": "One account per region, unless you have a legitimate business need for a second and all your accounts are in good standing.",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "we will remit to you your available balance on a bi-weekly (14 day) (or at our option, more frequent) basis, which may vary for each Elected Country."
+    ],
+    "ideal_answer": "On a bi-weekly (14-day) basis, or more frequently at Amazon's option, which may vary by Elected Country. The available balance is Sales Proceeds received but not yet remitted, less fees and any reserve."
   },
   {
-    "id": "q006",
-    "question": "What channel must I use to communicate with customers?",
+    "id": "q08",
+    "question": "Can Amazon hold back some of my payments as a reserve?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 19,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "We may establish a reserve on your account based on our assessment of risks to Amazon or third parties posed by your actions or performance, and we may modify the amount of the reserve from time to time at our sole discretion."
+    ],
+    "ideal_answer": "Yes. Amazon may establish a reserve based on its assessment of risks posed by your actions or performance, and may modify the amount at its sole discretion."
+  },
+  {
+    "id": "q09",
+    "question": "What is the Refund Administration Fee?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 20,
     "query_type": "keyword",
-    "gold_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
-    "gold_page": 2,
-    "gold_span": "All communications to customers must be sent through Buyer-Seller Messaging and be necessary for fulfilling the order or providing customer services.",
-    "ideal_answer": "All customer communications must go through Buyer-Seller Messaging and must be necessary for order fulfilment or customer service. Marketing messages are prohibited.",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "Refund Administration Fee\" means the applicable fee described on the Refund Administration Fee Schedule for the applicable Amazon Site."
+    ],
+    "ideal_answer": "The fee described on the Refund Administration Fee Schedule for the applicable Amazon Site. Amazon retains it as an administrative fee when refunding Referral Fees on non-BMVD products."
   },
   {
-    "id": "q007",
-    "question": "If I get a buyer's phone number to deliver an order, can I keep it for future marketing?",
+    "id": "q10",
+    "question": "If a customer gets a refund, do I get my referral fee back?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 20,
     "query_type": "semantic",
-    "gold_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
-    "gold_page": 2,
-    "gold_span": "you may use that information only to fulfill orders and must delete it after the order has been processed",
-    "ideal_answer": "No. Customer information may be used only to fulfil the order and must be deleted once the order has been processed. It may not be used for contact outside Buyer-Seller Messaging or shared with third parties.",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "we will refund to you the amount of the Referral Fee paid by you to us attributable to the amount of the customer refund"
+    ],
+    "ideal_answer": "Yes, on the next Remittance Calculation Date, less the Refund Administration Fee for each refunded product that is not a BMVD Product. A complete refund of a Media Product also returns the full Variable Closing Fee; a partial refund does not."
   },
   {
-    "id": "q008",
-    "question": "Can I include a link asking buyers to complete their purchase on my own website?",
-    "query_type": "semantic",
-    "gold_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
-    "gold_page": 2,
-    "gold_span": "You may not attempt to circumvent the Amazon sales process or divert Amazon customers to another website.",
-    "ideal_answer": "No. Circumventing the Amazon sales process or diverting customers to an external website, including via links or messages, is prohibited.",
-    "route": "documents"
-  },
-  {
-    "id": "q009",
-    "question": "What are the principles all sellers must adhere to?",
-    "query_type": "semantic",
-    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
-    "gold_page": 2,
-    "gold_span": "Amazon requires sellers to act fairly and honestly on Amazon to ensure a safe buying and selling experience.",
-    "ideal_answer": "Sellers must act fairly and honestly, providing accurate information, not abusing other sellers or Amazon's services, not manipulating ratings or reviews, communicating only via Buyer-Seller Messaging, not circumventing the sales process, and not operating multiple accounts without a legitimate business need.",
-    "route": "documents"
-  },
-  {
-    "id": "q010",
-    "question": "TODO — replace: an FBA fee question answered by the Business Solutions Agreement",
+    "id": "q11",
+    "question": "What is a BMVD Product?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 20,
     "query_type": "keyword",
-    "gold_doc": "Amazon_Business_Solutions_Agreement.pdf",
-    "gold_page": 0,
-    "gold_span": "TODO — paste the verbatim sentence from YOUR parsed output of the BSA",
-    "ideal_answer": "TODO",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "BMVD Product\" means any book, magazine or other publication, sound recording, video recording, and/or other media product in any format"
+    ],
+    "ideal_answer": "Any book, magazine or other publication, sound recording, video recording, or other media product in any format, including subscriptions, but excluding software products, computer games and video games."
   },
   {
-    "id": "q011",
-    "question": "TODO — replace: under what conditions can Amazon suspend or terminate the agreement?",
+    "id": "q12",
+    "question": "What control does Amazon have over the design of Amazon Sites and my listings?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 20,
     "query_type": "semantic",
-    "gold_doc": "Amazon_Business_Solutions_Agreement.pdf",
-    "gold_page": 0,
-    "gold_span": "TODO — paste the verbatim sentence from YOUR parsed output of the BSA",
-    "ideal_answer": "TODO",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "We have the right in our sole discretion to determine the content, appearance, design, functionality, and all other aspects of the Amazon Sites, including by redesigning, modifying, removing, or restricting access to any of them, and by suspending, prohibiting, or removing any listing."
+    ],
+    "ideal_answer": "Sole discretion over content, appearance, design and functionality of Amazon Sites, including redesigning, modifying, removing or restricting access, and suspending, prohibiting or removing any listing."
   },
   {
-    "id": "q012",
-    "question": "TODO — replace: an IP / licence rights question from the BSA",
+    "id": "q13",
+    "question": "What representations do I make to Amazon when I register?",
+    "source_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "page": 3,
     "query_type": "semantic",
-    "gold_doc": "Amazon_Business_Solutions_Agreement.pdf",
-    "gold_page": 0,
-    "gold_span": "TODO — paste the verbatim sentence from YOUR parsed output of the BSA",
-    "ideal_answer": "TODO",
-    "route": "documents"
+    "route": "documents",
+    "gold_span": [
+      "any information provided or made available by you or your Affiliates to Amazon or its Affiliates is at all times accurate and complete"
+    ],
+    "ideal_answer": "That your business is duly organised and in good standing, that you have the authority to enter the Agreement and grant its rights, that all information you provide is accurate and complete at all times, and that you and your subcontractors, agents and suppliers will comply with applicable Laws."
   },
   {
-    "id": "q013",
+    "id": "q14",
+    "question": "Can I ask a customer to remove a negative review?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 4,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "Ask customers to write only positive reviews or ask them to remove or change a review"
+    ],
+    "ideal_answer": "No. You may request feedback and reviews from your own customers in a neutral manner, but you may not ask customers to write only positive reviews or to remove or change a review."
+  },
+  {
+    "id": "q15",
+    "question": "Am I allowed to offer a discount in exchange for a 5-star review?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 4,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "Pay for or offer an incentive (such as coupons or free products) in exchange for providing or removing feedback or reviews"
+    ],
+    "ideal_answer": "No. Paying for or offering an incentive such as coupons or free products in exchange for providing or removing feedback or reviews is prohibited."
+  },
+  {
+    "id": "q16",
+    "question": "Is it against the rules to review my own product listing?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 4,
+    "query_type": "keyword",
+    "route": "documents",
+    "gold_span": [
+      "Review your own products or a competitors"
+    ],
+    "ideal_answer": "Yes. You may not review your own products or a competitor's products."
+  },
+  {
+    "id": "q17",
+    "question": "What is meant by providing accurate information to Amazon and our customers?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 3,
+    "query_type": "keyword",
+    "route": "documents",
+    "gold_span": [
+      "You must provide accurate information to Amazon and our customers, and update the information if it changes."
+    ],
+    "ideal_answer": "You must give accurate information and update it when it changes — for example, using a business name that accurately identifies your business and listing products in the correct category."
+  },
+  {
+    "id": "q18",
+    "question": "Is manipulating sales rank considered an unfair activity?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 3,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "Attempting to increase the price of a product after an order is confirmed."
+    ],
+    "ideal_answer": "Yes. Examples of unfair activities include manipulating sales rank, creating misleading duplicate detail pages, increasing a price after an order is confirmed, artificially inflating web traffic, and keyword manipulation to influence search results."
+  },
+  {
+    "id": "q19",
+    "question": "Can I message a customer directly using their phone number to promote a new product?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 5,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "you may use that information only to fulfill orders and must delete it after the order has been processed",
+      "Marketing communications are prohibited."
+    ],
+    "ideal_answer": "No. Customer information such as addresses or phone numbers may be used only to fulfil orders and must be deleted afterwards. You may not contact customers outside Buyer-Seller Messaging or share their information with third parties, and marketing communications are prohibited."
+  },
+  {
+    "id": "q20",
+    "question": "Marketing communications to customers are prohibited?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 5,
+    "query_type": "keyword",
+    "route": "documents",
+    "gold_span": [
+      "Marketing communications are prohibited."
+    ],
+    "ideal_answer": "Yes. All communications must go through Buyer-Seller Messaging and be necessary for fulfilling the order or providing customer service. Marketing communications are prohibited."
+  },
+  {
+    "id": "q21",
+    "question": "Can I include a card in my package asking customers to buy directly from my website instead?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 6,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "You may not attempt to circumvent the Amazon sales process or get Amazon customers to go to other websites.",
+      "You may not attempt to circumvent the Amazon sales process or divert Amazon customers to another website."
+    ],
+    "ideal_answer": "No. Circumventing the Amazon sales process is prohibited, including providing links, messages, cards or QR codes that prompt customers to visit an external website or complete a transaction elsewhere."
+  },
+  {
+    "id": "q22",
+    "question": "How many Seller Central accounts am I allowed to maintain for each region?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 6,
+    "query_type": "keyword",
+    "route": "documents",
+    "gold_span": [
+      "You may only maintain one Seller Central account for each region in which you sell"
+    ],
+    "ideal_answer": "One per region, unless you have a legitimate business need for a second and all accounts are in good standing — for example owning multiple brands, manufacturing for two separate companies, or being recruited into an Amazon program requiring separate accounts."
+  },
+  {
+    "id": "q23",
+    "question": "Can I file a brand infringement complaint against a competitor as an agent to benefit my own account?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 7,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "Amazon does not allow individuals with active selling accounts to submit infringement notices as brand agents"
+    ],
+    "ideal_answer": "No. Amazon does not allow individuals with active selling accounts to submit infringement notices as brand agents, because doing so may benefit their own account by removing competing products. Sellers who do this for personal gain may have their account terminated."
+  },
+  {
+    "id": "q24",
+    "question": "What actions can Amazon take against my account if I violate the code of conduct?",
+    "source_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "page": 2,
+    "query_type": "keyword",
+    "route": "documents",
+    "gold_span": [
+      "If you violate the code of conduct or any other Amazon policies, Amazon may take action against your account, such as canceling listings, suspending or forfeiting payments, and revoking selling privileges."
+    ],
+    "ideal_answer": "Amazon may cancel your listings, suspend or forfeit your payments, and revoke your selling privileges."
+  },
+  {
+    "id": "q25",
+    "question": "Seller offences and prohibited content can result in what?",
+    "source_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
+    "page": 1,
+    "query_type": "keyword",
+    "route": "documents",
+    "gold_span": [
+      "Seller offences and prohibited content can result in suspension of your Amazon account."
+    ],
+    "ideal_answer": "Suspension of your Amazon account. All sellers are expected to adhere to the selling policies when listing products."
+  },
+  {
+    "id": "q26",
+    "question": "What must I do with a buyer's address once I have shipped their order?",
+    "source_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
+    "page": 2,
+    "query_type": "semantic",
+    "route": "documents",
+    "gold_span": [
+      "you may use that information only to fulfill orders and must delete it after the order has been processed"
+    ],
+    "ideal_answer": "Delete it once the order has been processed. Customer information may be used only to fulfil orders, and may not be used to contact customers outside Buyer-Seller Messaging or shared with any third party."
+  },
+  {
+    "id": "q27",
     "question": "What was Amazon's total net sales in the latest 10-K?",
+    "source_doc": "Amazon_Financial_Data_XBRL.xml",
+    "page": null,
     "query_type": "keyword",
-    "gold_doc": "Amazon_Financial_Data_XBRL.xml",
-    "gold_page": null,
-    "gold_span": null,
-    "gold_fact": "TODO — the XBRL concept name, e.g. us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, plus the period",
-    "ideal_answer": "TODO — fill from the parsed XBRL fact table",
     "route": "structured",
-    "note": "Routed to the XBRL fact table, NOT the semantic index. Excluded from R@k/MRR/NDCG aggregates — scored separately on exact value match."
+    "gold_span": null,
+    "gold_fact": "TODO — fill from your parsed XBRL fact table: concept name + period + value",
+    "ideal_answer": "TODO — fill from the parsed XBRL fact table",
+    "note": "Routed to the XBRL fact table, not the semantic index. Excluded from R@k / MRR / NDCG aggregates; scored separately on exact value match."
   }
 ]

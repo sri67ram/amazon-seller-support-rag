@@ -110,6 +110,8 @@ significant. When candidates land inside the noise floor, pick on operational gr
 - `pip install --break-system-packages` is NOT needed here (conda env)
 - Never commit: `.env`, `cache/`, `chroma_db/`, `*.faiss`, `data/parsed/`
 
+"Uses OpenAI API with a hard spend cap and auto-recharge disabled. Cache all LLM responses. Prefer gpt-4o-mini for judging."
+
 ## Repo layout
 
 ```

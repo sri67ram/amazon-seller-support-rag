@@ -8,7 +8,7 @@ Anything marked **[YOU]** is manual work Claude Code must not do for you.
 ## Session 0 — Orient it (do this first, always)
 
 ```
-Read EVALUATION_METHODOLOGY.md and 02_ecommerce/REQUIREMENT.md in this repo,
+Read EVALUATION_METHODOLOGY.md and docs/REQUIREMENT.md in this repo,
 plus CLAUDE.md in the root. Then tell me back:
 1. The 8 ablation stages and what's compared at each
 2. The grading weights
