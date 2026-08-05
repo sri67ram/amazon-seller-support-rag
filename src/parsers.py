@@ -7,6 +7,7 @@ document+page ground-truth convention used in eval/eval_set.json.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Union
 
@@ -74,6 +75,27 @@ def clean_text_pct(pages: List[Dict[str, Any]]) -> float:
         return 0.0
     clean = sum(1 for p in pages if _is_clean_page(p.get("text") or ""))
     return 100.0 * clean / len(pages)
+
+
+_MERGED_WORD_PATTERN = re.compile(r"[a-z][A-Z]")
+
+
+def merged_word_count(pages: List[Dict[str, Any]]) -> int:
+    """Count of probable merged-word extraction artifacts.
+
+    A token (whitespace-split) counts as one artifact if it contains a
+    lowercase letter immediately followed by an uppercase letter (e.g.
+    "Messagingand", "Anyseller") -- a common signature of a PDF extractor
+    dropping the space at a column or paragraph break. A token with more
+    than one such transition still counts once, since it's one garbled word.
+    """
+    count = 0
+    for p in pages:
+        text = p.get("text") or ""
+        for token in text.split():
+            if _MERGED_WORD_PATTERN.search(token):
+                count += 1
+    return count
 
 
 def main() -> None:

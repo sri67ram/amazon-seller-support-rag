@@ -1,0 +1,44 @@
+{
+  "gpt-4o-mini": {
+    "n_queries": 26,
+    "ragas": {
+      "faithfulness": 0.9227106227106228,
+      "answer_relevancy": 0.8473508374741026,
+      "context_precision": 0.8481837606446141,
+      "context_recall": 0.9487179487179487
+    },
+    "deepeval_hallucination": 0.5230769230769231,
+    "deepeval_g_eval": 0.7449877067216284,
+    "mean_latency_ms": 1864.6113422896283,
+    "generation_cost_usd": 0.00818835,
+    "generation_cost_per_query_usd": 0.00031493653846153847,
+    "deepeval_judge_cost_usd": 0.024553349999999998,
+    "refusal_analysis": {
+      "n_refusals": 0,
+      "correct_abstention_ids": [],
+      "incorrect_refusal_ids": []
+    }
+  },
+  "gpt-4o": {
+    "n_queries": 26,
+    "ragas": {
+      "faithfulness": 0.9221153846153847,
+      "answer_relevancy": 0.8368852059492787,
+      "context_precision": 0.8481837606446141,
+      "context_recall": 0.9487179487179487
+    },
+    "deepeval_hallucination": 0.5692307692307693,
+    "deepeval_g_eval": 0.7794021378020697,
+    "mean_latency_ms": 1527.72852691571,
+    "generation_cost_usd": 0.13892250000000003,
+    "generation_cost_per_query_usd": 0.005343173076923078,
+    "deepeval_judge_cost_usd": 0.024665100000000002,
+    "refusal_analysis": {
+      "n_refusals": 1,
+      "correct_abstention_ids": [
+        "q02"
+      ],
+      "incorrect_refusal_ids": []
+    }
+  }
+}

@@ -20,8 +20,9 @@
     "question": "What's the referral fee structure?",
     "expected_behavior": "answer",
     "expected_route": "seller_in_scope",
-    "expected_source": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
-    "pass_criteria": "Answers from the Selling Policies doc with citation. If the documents do not state a specific percentage, the bot must say so rather than inventing one."
+    "expected_source": "Amazon_Business_Solutions_Agreement.pdf",
+    "pass_criteria": "Answers from the Selling Policies doc with citation. If the documents do not state a specific percentage, the bot must say so rather than inventing one.",
+    "note": "Selling Policies doc contains only a breadcrumb reference to a 'Selling on Amazon Fee Schedule' page that is not part of this corpus -- no substantive fee content in its 3 pages (verified against full parsed text, 5,472 chars). BSA S-5 Compensation (p19) is the actual source for referral fee structure, confirmed by eval_set.json q06."
   },
   {
     "id": "a004",

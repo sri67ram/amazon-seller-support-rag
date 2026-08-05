@@ -59,11 +59,19 @@ _TOKENIZER = tiktoken.get_encoding("cl100k_base")
 RERANK_POOL_SIZE = 20
 DEFAULT_CROSS_ENCODER = "cross-encoder/ms-marco-MiniLM-L6-v2"
 
+# Semantic chunking always uses this embedding model to decide breakpoints,
+# regardless of cfg.embed_model -- chunk cache keys (CHUNK_FIELDS) don't
+# include embed_model, so chunk boundaries must not depend on the Stage 3
+# embedding-model choice under ablation.
+_SEMANTIC_SPLIT_MODEL = "all-MiniLM-L6-v2"
+_SEMANTIC_SIM_THRESHOLD = 0.5
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+
 
 @dataclass
 class Config:
     parser: str = "pymupdf"  # pypdf | pdfplumber | pymupdf
-    chunker: str = "recursive"  # fixed | recursive
+    chunker: str = "recursive"  # fixed | recursive | semantic
     chunk_size: int = 500  # tokens
     overlap: int = 50  # tokens
     embed_model: str = "all-MiniLM-L6-v2"
@@ -73,7 +81,7 @@ class Config:
     alpha: float = 0.5  # weighted merge only: score = alpha*dense + (1-alpha)*sparse
     rerank: bool = False
     top_k: int = 5
-    llm: str = "gemini-2.0-flash"
+    llm: str = "gpt-4o-mini"
 
 
 CHUNK_FIELDS = ["parser", "chunker", "chunk_size", "overlap"]
@@ -136,13 +144,61 @@ def _chunk_recursive_page(text: str, chunk_size: int, overlap: int) -> List[str]
     return [c for c in splitter.split_text(text) if c.strip()]
 
 
+def _split_sentences(text: str) -> List[str]:
+    return [s.strip() for s in _SENTENCE_SPLIT_RE.split(text) if s.strip()]
+
+
+def _chunk_semantic_page(text: str, chunk_size: int, overlap: int) -> List[str]:
+    """Groups sentences into chunks, splitting where adjacent-sentence cosine
+    similarity drops below _SEMANTIC_SIM_THRESHOLD (Kamradt-style breakpoint
+    detection) or the running token count would exceed chunk_size, whichever
+    comes first. `overlap` tokens' worth of trailing sentences are carried
+    into the start of the next chunk, for parity with the other chunkers.
+    """
+    sentences = _split_sentences(text)
+    if not sentences:
+        return []
+
+    model = _get_model(_SEMANTIC_SPLIT_MODEL)
+    embeddings = _embed_texts(model, sentences)  # L2-normalised -> dot = cosine sim
+
+    chunks: List[str] = []
+    current: List[str] = []
+    current_tokens = 0
+
+    for i, sent in enumerate(sentences):
+        sent_tokens = _token_len(sent)
+        sim = float(np.dot(embeddings[i], embeddings[i - 1])) if i > 0 else 1.0
+        would_overflow = current_tokens + sent_tokens > chunk_size
+        semantic_break = sim < _SEMANTIC_SIM_THRESHOLD
+
+        if current and (would_overflow or semantic_break):
+            chunks.append(" ".join(current))
+            carry: List[str] = []
+            carry_tokens = 0
+            for prev_sent in reversed(current):
+                t = _token_len(prev_sent)
+                if carry_tokens + t > overlap:
+                    break
+                carry.insert(0, prev_sent)
+                carry_tokens += t
+            current, current_tokens = carry, carry_tokens
+
+        current.append(sent)
+        current_tokens += sent_tokens
+
+    if current:
+        chunks.append(" ".join(current))
+    return chunks
+
+
 def build_chunks(cfg: Config) -> List[Dict[str, Any]]:
     """Returns [{"text","doc","page","chunk_id"}, ...], cached to disk.
 
-    Both chunkers split within a page's text only (never spanning a page
-    boundary): gold-span hit-testing (src.metrics.is_hit) matches on chunk
-    text content, not page number, so this keeps "page" metadata exactly
-    correct without affecting retrieval-metric validity.
+    All three chunkers split within a page's text only (never spanning a
+    page boundary): gold-span hit-testing (src.metrics.is_hit) matches on
+    chunk text content, not page number, so this keeps "page" metadata
+    exactly correct without affecting retrieval-metric validity.
     """
     cache_path = CACHE_DIR / "chunks" / f"{_cfg_hash(cfg, CHUNK_FIELDS)}.json"
     if cache_path.exists():
@@ -159,6 +215,8 @@ def build_chunks(cfg: Config) -> List[Dict[str, Any]]:
                 page_chunks = _chunk_fixed_page(text, cfg.chunk_size, cfg.overlap)
             elif cfg.chunker == "recursive":
                 page_chunks = _chunk_recursive_page(text, cfg.chunk_size, cfg.overlap)
+            elif cfg.chunker == "semantic":
+                page_chunks = _chunk_semantic_page(text, cfg.chunk_size, cfg.overlap)
             else:
                 raise ValueError(f"unknown chunker: {cfg.chunker!r}")
             for i, chunk_text in enumerate(page_chunks):
@@ -499,7 +557,7 @@ def run(cfg: Config, eval_set: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def _baseline_config() -> Config:
     """The frozen baseline from CLAUDE.md: PyMuPDF, recursive 500/50,
-    all-MiniLM-L6-v2, Chroma, dense-only, no rerank, Gemini 2.0 Flash."""
+    all-MiniLM-L6-v2, Chroma, dense-only, no rerank, gpt-4o-mini."""
     return Config(
         parser="pymupdf",
         chunker="recursive",
@@ -512,7 +570,7 @@ def _baseline_config() -> Config:
         alpha=0.5,
         rerank=False,
         top_k=5,
-        llm="gemini-2.0-flash",
+        llm="gpt-4o-mini",
     )
 
 
