@@ -51,7 +51,7 @@ company, different audience.
 - **Ablation is greedy sequential**, one factor at a time, freezing the winner before
   moving to the next stage. NOT a grid search. ~20 total runs.
 - **Baseline config** (everything else held constant): PyMuPDF, recursive 500/50,
-  `all-MiniLM-L6-v2`, Chroma, dense-only, no rerank, Gemini 2.0 Flash.
+  `all-MiniLM-L6-v2`, Chroma, dense-only, no rerank, gpt-4o-mini.
 - **Freeze order:** parsing → chunking → embedding → vector DB → retrieval mode →
   hybrid merge → reranking → LLM.
 - **Cache everything to disk** keyed by a hash of the relevant config fields.
@@ -100,17 +100,18 @@ significant. When candidates land inside the noise floor, pick on operational gr
    or refuse. A prompt-only guardrail leaks — retrieval will happily return BSA text for
    "where's my order".
 5. Every answer the bot gives must cite its source document. No citation, no answer.
-6. Free-tier APIs only: Gemini (Google AI Studio) and Groq. Point RAGAS *and* DeepEval
-   at the same judge model so the cross-check measures metric disagreement, not model
-   disagreement. DeepEval defaults to OpenAI — this must be overridden.
+6. OpenAI only (Gemini free-tier quota exhausted; no billing added). Cache every LLM
+   response to disk keyed by (model, sha256(prompt)). Use a hard spend cap with
+   auto-recharge disabled. Point RAGAS *and* DeepEval at the same judge model
+   (gpt-4o-mini) so the cross-check measures metric disagreement, not model
+   disagreement — both libraries default to OpenAI, so no custom model wrapper
+   is needed.
 
 ## Environment
 
 - Windows + Git Bash (MINGW64), conda env `ecomrag`, Python 3.10
 - `pip install --break-system-packages` is NOT needed here (conda env)
 - Never commit: `.env`, `cache/`, `chroma_db/`, `*.faiss`, `data/parsed/`
-
-"Uses OpenAI API with a hard spend cap and auto-recharge disabled. Cache all LLM responses. Prefer gpt-4o-mini for judging."
 
 ## Repo layout
 
