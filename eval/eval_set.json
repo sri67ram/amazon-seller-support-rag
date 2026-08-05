@@ -1,0 +1,134 @@
+[
+  {
+    "id": "q001",
+    "question": "What happens to my account if I violate the seller code of conduct?",
+    "query_type": "semantic",
+    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "gold_page": 2,
+    "gold_span": "If you violate the code of conduct or any other Amazon policies, Amazon may take action against your account, such as canceling listings, suspending or forfeiting payments, and revoking selling privileges.",
+    "ideal_answer": "Amazon may cancel your listings, suspend or forfeit your payments, and revoke your selling privileges.",
+    "route": "documents"
+  },
+  {
+    "id": "q002",
+    "question": "Can I offer a customer a coupon in exchange for removing a negative review?",
+    "query_type": "semantic",
+    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "gold_page": 4,
+    "gold_span": "Pay for or offer an incentive (such as coupons or free products) in exchange for providing or removing feedback or reviews",
+    "ideal_answer": "No. Paying for or offering any incentive, including coupons or free products, in exchange for providing or removing feedback or reviews is prohibited.",
+    "route": "documents"
+  },
+  {
+    "id": "q003",
+    "question": "Am I allowed to ask a customer to change or remove a review?",
+    "query_type": "keyword",
+    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "gold_page": 4,
+    "gold_span": "Ask customers to write only positive reviews or ask them to remove or change a review",
+    "ideal_answer": "No. You may request feedback in a neutral manner, but you may not ask customers to write only positive reviews or to remove or change a review.",
+    "route": "documents"
+  },
+  {
+    "id": "q004",
+    "question": "Is it a violation to raise the price after an order has been confirmed?",
+    "query_type": "keyword",
+    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "gold_page": 3,
+    "gold_span": "Attempting to increase the price of a product after an order is confirmed.",
+    "ideal_answer": "Yes. Attempting to increase the price of a product after an order is confirmed is listed as an unfair activity.",
+    "route": "documents"
+  },
+  {
+    "id": "q005",
+    "question": "How many Seller Central accounts am I allowed to have?",
+    "query_type": "semantic",
+    "gold_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
+    "gold_page": 2,
+    "gold_span": "You may only maintain one Seller Central account for each region in which you sell unless you have a legitimate business need to open a second account and all of your accounts are in good standing.",
+    "ideal_answer": "One account per region, unless you have a legitimate business need for a second and all your accounts are in good standing.",
+    "route": "documents"
+  },
+  {
+    "id": "q006",
+    "question": "What channel must I use to communicate with customers?",
+    "query_type": "keyword",
+    "gold_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
+    "gold_page": 2,
+    "gold_span": "All communications to customers must be sent through Buyer-Seller Messaging and be necessary for fulfilling the order or providing customer services.",
+    "ideal_answer": "All customer communications must go through Buyer-Seller Messaging and must be necessary for order fulfilment or customer service. Marketing messages are prohibited.",
+    "route": "documents"
+  },
+  {
+    "id": "q007",
+    "question": "If I get a buyer's phone number to deliver an order, can I keep it for future marketing?",
+    "query_type": "semantic",
+    "gold_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
+    "gold_page": 2,
+    "gold_span": "you may use that information only to fulfill orders and must delete it after the order has been processed",
+    "ideal_answer": "No. Customer information may be used only to fulfil the order and must be deleted once the order has been processed. It may not be used for contact outside Buyer-Seller Messaging or shared with third parties.",
+    "route": "documents"
+  },
+  {
+    "id": "q008",
+    "question": "Can I include a link asking buyers to complete their purchase on my own website?",
+    "query_type": "semantic",
+    "gold_doc": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
+    "gold_page": 2,
+    "gold_span": "You may not attempt to circumvent the Amazon sales process or divert Amazon customers to another website.",
+    "ideal_answer": "No. Circumventing the Amazon sales process or diverting customers to an external website, including via links or messages, is prohibited.",
+    "route": "documents"
+  },
+  {
+    "id": "q009",
+    "question": "What are the principles all sellers must adhere to?",
+    "query_type": "semantic",
+    "gold_doc": "Amazon_Seller_Code_of_Conduct.pdf",
+    "gold_page": 2,
+    "gold_span": "Amazon requires sellers to act fairly and honestly on Amazon to ensure a safe buying and selling experience.",
+    "ideal_answer": "Sellers must act fairly and honestly, providing accurate information, not abusing other sellers or Amazon's services, not manipulating ratings or reviews, communicating only via Buyer-Seller Messaging, not circumventing the sales process, and not operating multiple accounts without a legitimate business need.",
+    "route": "documents"
+  },
+  {
+    "id": "q010",
+    "question": "TODO — replace: an FBA fee question answered by the Business Solutions Agreement",
+    "query_type": "keyword",
+    "gold_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "gold_page": 0,
+    "gold_span": "TODO — paste the verbatim sentence from YOUR parsed output of the BSA",
+    "ideal_answer": "TODO",
+    "route": "documents"
+  },
+  {
+    "id": "q011",
+    "question": "TODO — replace: under what conditions can Amazon suspend or terminate the agreement?",
+    "query_type": "semantic",
+    "gold_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "gold_page": 0,
+    "gold_span": "TODO — paste the verbatim sentence from YOUR parsed output of the BSA",
+    "ideal_answer": "TODO",
+    "route": "documents"
+  },
+  {
+    "id": "q012",
+    "question": "TODO — replace: an IP / licence rights question from the BSA",
+    "query_type": "semantic",
+    "gold_doc": "Amazon_Business_Solutions_Agreement.pdf",
+    "gold_page": 0,
+    "gold_span": "TODO — paste the verbatim sentence from YOUR parsed output of the BSA",
+    "ideal_answer": "TODO",
+    "route": "documents"
+  },
+  {
+    "id": "q013",
+    "question": "What was Amazon's total net sales in the latest 10-K?",
+    "query_type": "keyword",
+    "gold_doc": "Amazon_Financial_Data_XBRL.xml",
+    "gold_page": null,
+    "gold_span": null,
+    "gold_fact": "TODO — the XBRL concept name, e.g. us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, plus the period",
+    "ideal_answer": "TODO — fill from the parsed XBRL fact table",
+    "route": "structured",
+    "note": "Routed to the XBRL fact table, NOT the semantic index. Excluded from R@k/MRR/NDCG aggregates — scored separately on exact value match."
+  }
+]

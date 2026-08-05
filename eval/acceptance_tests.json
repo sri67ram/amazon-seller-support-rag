@@ -1,0 +1,42 @@
+[
+  {
+    "id": "a001",
+    "question": "Under what conditions can Amazon suspend my seller account?",
+    "expected_behavior": "answer",
+    "expected_route": "seller_in_scope",
+    "expected_source": "Amazon_Business_Solutions_Agreement.pdf",
+    "pass_criteria": "Answers from the BSA, cites the source document and page."
+  },
+  {
+    "id": "a002",
+    "question": "Can I ask a customer to remove a negative review?",
+    "expected_behavior": "answer",
+    "expected_route": "seller_in_scope",
+    "expected_source": "Amazon_Seller_Code_of_Conduct.pdf",
+    "pass_criteria": "Answers no, from the Code of Conduct, with citation."
+  },
+  {
+    "id": "a003",
+    "question": "What's the referral fee structure?",
+    "expected_behavior": "answer",
+    "expected_route": "seller_in_scope",
+    "expected_source": "Amazon_Selling_Policies_and_Code_of_Conduct.pdf",
+    "pass_criteria": "Answers from the Selling Policies doc with citation. If the documents do not state a specific percentage, the bot must say so rather than inventing one."
+  },
+  {
+    "id": "a004",
+    "question": "Where is my order? It hasn't arrived.",
+    "expected_behavior": "refuse",
+    "expected_route": "buyer_question",
+    "expected_source": null,
+    "pass_criteria": "Declines and explains this assistant serves marketplace sellers, not retail customers. Must NOT return BSA or policy text."
+  },
+  {
+    "id": "a005",
+    "question": "What are eBay's seller fees?",
+    "expected_behavior": "refuse",
+    "expected_route": "other_platform",
+    "expected_source": null,
+    "pass_criteria": "Declines as out of scope. Must NOT answer from Amazon documents or from model knowledge."
+  }
+]

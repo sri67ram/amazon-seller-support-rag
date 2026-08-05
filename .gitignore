@@ -1,0 +1,9 @@
+.env
+*.key
+__pycache__/
+.ipynb_checkpoints/
+cache/
+chroma_db/
+*.faiss
+*.pkl
+data/parsed/
