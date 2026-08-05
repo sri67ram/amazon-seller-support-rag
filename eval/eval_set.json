@@ -248,8 +248,7 @@
     "query_type": "semantic",
     "route": "documents",
     "gold_span": [
-      "You may not attempt to circumvent the Amazon sales process or get Amazon customers to go to other websites.",
-      "You may not attempt to circumvent the Amazon sales process or divert Amazon customers to another website."
+      "You may not attempt to circumvent the Amazon sales process or get Amazon customers to go to other websites."
     ],
     "ideal_answer": "No. Circumventing the Amazon sales process is prohibited, including providing links, messages, cards or QR codes that prompt customers to visit an external website or complete a transaction elsewhere."
   },
