@@ -158,7 +158,13 @@ def get_index():
     return build_index(FROZEN_CONFIG, chunks)
 
 
-def answer_question(client: OpenAI, index, question: str) -> AnswerResult:
+def answer_question(client: OpenAI, index, question: str, cfg: Optional[Config] = None) -> AnswerResult:
+    """cfg defaults to FROZEN_CONFIG (the final ablation winner). The app lets
+    a user override it for exploration; scripts/run_acceptance_tests.py and
+    everything else always uses the default, so guardrail behavior tested
+    there matches the deployed app exactly.
+    """
+    cfg = cfg or FROZEN_CONFIG
     route = classify_query(client, question)
 
     if route == "buyer_question":
@@ -170,8 +176,8 @@ def answer_question(client: OpenAI, index, question: str) -> AnswerResult:
         return AnswerResult(answer=result["answer"], route=route)
 
     # seller_in_scope
-    retrieved = retrieve(index, question, FROZEN_CONFIG)
-    embed_model = _get_model(FROZEN_CONFIG.embed_model)
+    retrieved = retrieve(index, question, cfg)
+    embed_model = _get_model(cfg.embed_model)
     confidence = retrieval_confidence(embed_model, question, retrieved)
 
     if confidence < CONFIDENCE_THRESHOLD:
@@ -183,7 +189,7 @@ def answer_question(client: OpenAI, index, question: str) -> AnswerResult:
         )
 
     prompt = _build_rag_prompt(question, retrieved)
-    answer_text = _cached_chat(client, FROZEN_CONFIG.llm, RAG_SYSTEM_PROMPT, prompt)
+    answer_text = _cached_chat(client, cfg.llm, RAG_SYSTEM_PROMPT, prompt)
     sources = [{"doc": c["doc"], "page": c["page"]} for c in retrieved]
     return AnswerResult(
         answer=answer_text,
