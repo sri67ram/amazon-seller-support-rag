@@ -63,17 +63,23 @@ FROZEN_CONFIG = Config(
 # motivated 0.35 specifically as a "nothing relevant retrieved" cutoff.
 CONFIDENCE_THRESHOLD = 0.35
 
-ROUTES = ("seller_in_scope", "buyer_question", "other_platform", "structured_financial")
+ROUTES = ("seller_in_scope", "buyer_question", "other_platform", "structured_financial", "greeting")
 
-CLASSIFIER_SYSTEM_PROMPT = """You are a query router for an Amazon third-party SELLER support assistant. Classify the user's question into EXACTLY one category and respond with ONLY the category name, nothing else.
+CLASSIFIER_SYSTEM_PROMPT = """You are a query router for an Amazon third-party SELLER support assistant. Classify the user's message into EXACTLY one category and respond with ONLY the category name, nothing else.
 
 Categories:
-- seller_in_scope: a third-party seller's own question about their account, fees, policies, code of conduct, suspension, listings, or Amazon's business practices toward sellers.
+- seller_in_scope: a third-party seller's own question about their account, fees, policies, code of conduct, suspension, listings, or Amazon's business practices toward sellers. This includes questions about Amazon's own country-specific marketplaces/sites (e.g. "US Amazon Site", "JP Amazon Site", "CA Amazon Site", "MX Amazon Site", amazon.co.jp, amazon.ca) -- these are Amazon's own regional properties, defined as such in Amazon's seller agreement, NOT other companies.
 - buyer_question: a retail customer/buyer's question about their own order, shipment, refund, or purchase (e.g. "where is my order", "my package hasn't arrived").
-- other_platform: a question about a different e-commerce platform (eBay, Etsy, Shopify, Walmart Marketplace, etc.) rather than Amazon.
+- other_platform: a question about a genuinely different e-commerce COMPANY (eBay, Etsy, Shopify, Walmart Marketplace, etc.) rather than Amazon. An unfamiliar-sounding name is not enough by itself -- only classify as other_platform if the question is clearly about a competitor, not merely because a term sounds unfamiliar.
 - structured_financial: a request for a specific Amazon financial metric or number from SEC filings (e.g. revenue, net sales, net income, total assets, shares outstanding).
+- greeting: a greeting, thanks, farewell, or a general meta question about what this assistant can do (e.g. "hello", "hi", "thanks", "what can you help me with?", "who are you?"). This is NOT other_platform -- a message with no topical content at all is a greeting, not a competitor-platform question.
 
-Respond with exactly one of: seller_in_scope, buyer_question, other_platform, structured_financial"""
+Examples:
+"What is the JP Amazon Site?" -> seller_in_scope (Amazon's own Japan marketplace, not another platform).
+"Hello" -> greeting
+"What can you help me with?" -> greeting
+
+Respond with exactly one of: seller_in_scope, buyer_question, other_platform, structured_financial, greeting"""
 
 RAG_SYSTEM_PROMPT = (
     "You are a support assistant for third-party Amazon sellers. Answer the "
@@ -96,6 +102,12 @@ OTHER_PLATFORM_REFUSAL = (
 NO_CONFIDENT_MATCH = (
     "I couldn't find this in the provided documents with enough confidence to answer "
     "reliably. Please rephrase, or check Amazon Seller Central directly."
+)
+
+GREETING_RESPONSE = (
+    "Hi! I'm here to help third-party Amazon sellers with questions about fees, account "
+    "policies, and the code of conduct, grounded in Amazon's own seller agreement "
+    "documents. What would you like to know?"
 )
 
 
@@ -167,6 +179,8 @@ def answer_question(client: OpenAI, index, question: str, cfg: Optional[Config] 
     cfg = cfg or FROZEN_CONFIG
     route = classify_query(client, question)
 
+    if route == "greeting":
+        return AnswerResult(answer=GREETING_RESPONSE, route=route)
     if route == "buyer_question":
         return AnswerResult(answer=BUYER_REFUSAL, route=route)
     if route == "other_platform":

@@ -131,18 +131,17 @@ if "messages" not in st.session_state:
 
 
 def _render_assistant_extras(chunks, route: str, confidence, latency_ms) -> None:
+    # route and confidence are still passed in (used internally by the
+    # guardrail logic) but are intentionally not shown in the UI -- only
+    # latency is.
     if show_chunks and chunks:
         with st.expander("Retrieved chunks"):
             for c in chunks:
                 st.markdown(f"**{c['doc']} p.{c['page']}** (score={c['score']:.4f})")
                 st.text(c["text"][:500])
 
-    footer = f"Route: `{route}`"
-    if confidence is not None:
-        footer += f" | confidence: {confidence:.3f}"
     if latency_ms is not None:
-        footer += f" | latency: {latency_ms:.0f}ms"
-    st.caption(footer)
+        st.caption(f"latency: {latency_ms:.0f}ms")
 
 
 for msg in st.session_state.messages:

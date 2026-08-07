@@ -336,16 +336,24 @@ def build_deck() -> Presentation:
     lat_recursive = fnum(recursive_norerank_row, "mean_latency_ms")
     latency_ratio = lat_semantic / lat_recursive
 
+    ndcg_gap = fnum(semantic_rerank_row, "ndcg3") - fnum(recursive_norerank_row, "ndcg3")
     add_table_slide(
         prs,
         "CENTERPIECE — The Greedy-Optimum Tie",
-        ["Config", "R@3", "Latency (ms)"],
+        ["Config", "R@1", "R@3", "MRR@10", "NDCG@3", "Latency (ms)"],
         [
-            ["Semantic + hybrid/RRF + reranker\n(Stage 7's accuracy-optimized pick)", f"{fnum(semantic_rerank_row,'r3'):.10f}", f"{lat_semantic:.2f}"],
-            ["Recursive + hybrid/RRF, no reranker\n(final deployed config)", f"{fnum(recursive_norerank_row,'r3'):.10f}", f"{lat_recursive:.2f}"],
+            ["Semantic + hybrid/RRF + reranker\n(Stage 7's accuracy-optimized pick)",
+             f"{fnum(semantic_rerank_row,'r1'):.4f}", f"{fnum(semantic_rerank_row,'r3'):.4f}",
+             f"{fnum(semantic_rerank_row,'mrr10'):.4f}", f"{fnum(semantic_rerank_row,'ndcg3'):.4f}", f"{lat_semantic:.2f}"],
+            ["Recursive + hybrid/RRF, no reranker\n(final deployed config)",
+             f"{fnum(recursive_norerank_row,'r1'):.4f}", f"{fnum(recursive_norerank_row,'r3'):.4f}",
+             f"{fnum(recursive_norerank_row,'mrr10'):.4f}", f"{fnum(recursive_norerank_row,'ndcg3'):.4f}", f"{lat_recursive:.2f}"],
         ],
         winner_row_idx=1,
-        footer=f"Identical R@3 to 10 decimal places, at {latency_ratio:.1f}x lower latency and zero reranker cost. "
+        footer=f"R@1 and R@3 are EXACTLY tied (0.0000 gap); MRR@10 is nearly tied (recursive is actually 0.0065 higher). "
+               f"NDCG@3 is the one real gap ({ndcg_gap:.4f}, favors the reranked semantic config) -- the reranker improves "
+               "*where within the top-3* the gold chunk lands, even though it doesn't change *whether* it lands there at all. "
+               f"The deployed config trades that ranking-quality edge for {latency_ratio:.1f}x lower latency and zero reranker cost. "
                "Stage 2 froze semantic chunking on a 0.0385 margin and the greedy search never revisited it once hybrid "
                "retrieval was discovered downstream -- this is that risk demonstrated, not hypothetical.",
     )
@@ -452,6 +460,9 @@ def build_deck() -> Presentation:
             ("The app was right; the test spec was wrong — corrected eval/acceptance_tests.json, not the app", 1),
             "a004: buyer_question — refused correctly, no BSA/policy text leaked — PASS",
             "a005: other_platform (eBay) — refused correctly, no invented answer — PASS",
+            "a006: greeting ('Hello') — PASS (added after a real bug)",
+            ("Every greeting/small-talk message was misclassified as other_platform — the 4-category taxonomy had no 'none of the above' option", 1),
+            ("Fixed by adding a 5th 'greeting' route to the classifier; a006 now guards against this regressing silently", 1),
         ],
     )
 

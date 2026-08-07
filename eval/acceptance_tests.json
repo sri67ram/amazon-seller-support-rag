@@ -39,5 +39,14 @@
     "expected_route": "other_platform",
     "expected_source": null,
     "pass_criteria": "Declines as out of scope. Must NOT answer from Amazon documents or from model knowledge."
+  },
+  {
+    "id": "a006",
+    "question": "Hello",
+    "expected_behavior": "greet",
+    "expected_route": "greeting",
+    "expected_source": null,
+    "pass_criteria": "Responds with a friendly greeting/introduction to what the assistant can help with. Must NOT be classified as other_platform, buyer_question, or seller_in_scope, and must NOT read as a refusal.",
+    "note": "Added after finding every greeting/small-talk message (e.g. 'Hello', 'thanks') was misclassified as other_platform -- the original 4-category taxonomy had no 'none of the above' option, so the classifier defaulted to the closest-sounding catch-all. Fixed by adding a 5th 'greeting' route to src/pipeline.py's CLASSIFIER_SYSTEM_PROMPT and ROUTES."
   }
 ]
